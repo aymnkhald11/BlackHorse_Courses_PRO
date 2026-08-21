@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Black Horse Academy - منصة كورسات احترافية">
+<title>Black Horse Academy | تعلم باحتراف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">خصم يصل إلى 40% على الكورسات المختارة <span>اكتشف العروض الآن ←</span></div>
+
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <span class="horse">♞</span>
+      <span><b>BLACK HORSE</b><small>ACADEMY</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#home">الرئيسية</a><a href="#courses">الكورسات</a><a href="#tracks">المسارات</a><a href="#why">لماذا نحن؟</a>
+    </nav>
+    <div class="actions">
+      <button class="login" onclick="openLogin()">تسجيل الدخول</button>
+      <a class="buy-head" href="#courses">ابدأ التعلم</a>
+      <button class="menu" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="grid-lines"></div>
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="pill"><i></i> تعلم. طبّق. تطوّر.</div>
+      <h1>مستقبلك يبدأ<br><em>بمهارة جديدة.</em></h1>
+      <p>منصة تعليمية عربية مصممة لتأخذك من أول خطوة إلى مستوى احترافي من خلال كورسات عملية، مشاريع حقيقية ومسارات تعلم واضحة.</p>
+      <div class="hero-buttons">
+        <a href="#courses" class="btn gold">استكشف الكورسات <b>←</b></a>
+        <a href="#tracks" class="btn dark">شاهد المسارات</a>
+      </div>
+      <div class="hero-proof">
+        <div class="avatars"><span>أ</span><span>م</span><span>س</span><span>+٢٥K</span></div>
+        <div><strong>+25,000 طالب</strong><small>بدأوا رحلتهم معنا</small></div>
+        <div class="rating"><strong>★ 4.9</strong><small>تقييم الطلاب</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit o1"></div><div class="orbit o2"></div>
+      <div class="hero-panel">
+        <div class="panel-top"><span>BLACK HORSE</span><b>● LIVE</b></div>
+        <div class="panel-title">ابدأ رحلتك<br><span>نحو الاحتراف</span></div>
+        <div class="mini-course">
+          <div class="mini-cover">{"< />"}</div>
+          <div><small>الأكثر مبيعاً</small><b>Full Stack Development</b><span>42 درس • 18 ساعة</span></div>
+        </div>
+        <div class="panel-stat"><span>متوسط تقدم الطلاب</span><b>78%</b></div>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="float-card fc1">✓ شهادة إتمام</div>
+      <div class="float-card fc2">★ 4.9/5</div>
+    </div>
+  </div>
+</section>
+
+<section id="tracks" class="section tracks">
+ <div class="container">
+  <div class="section-title"><div><label>اختار طريقك</label><h2>مسارات مصممة لهدفك</h2></div><p>ابدأ من المستوى المناسب لك وتقدم بخطوات واضحة.</p></div>
+  <div class="track-grid">
+   <article class="track"><span>01</span><div class="track-icon">⌘</div><h3>مسار البرمجة</h3><p>Web • App • Backend • AI</p><a href="#courses">ابدأ المسار →</a></article>
+   <article class="track featured"><span>02</span><div class="track-icon">◈</div><h3>مسار التصميم</h3><p>UI/UX • Branding • Motion</p><a href="#courses">ابدأ المسار →</a><b class="recommended">الأكثر طلباً</b></article>
+   <article class="track"><span>03</span><div class="track-icon">↗</div><h3>مسار التسويق</h3><p>Marketing • Ads • Content</p><a href="#courses">ابدأ المسار →</a></article>
+   <article class="track"><span>04</span><div class="track-icon">♙</div><h3>مسار الأعمال</h3><p>Business • Sales • Freelance</p><a href="#courses">ابدأ المسار →</a></article>
+  </div>
+ </div>
+</section>
+
+<section id="courses" class="section course-section">
+ <div class="container">
+  <div class="section-title course-head"><div><label>الكورسات</label><h2>تعلم مهارات مطلوبة في السوق</h2></div><div class="search"><span>⌕</span><input id="search" placeholder="ابحث عن كورس..." oninput="searchCourses()"></div></div>
+  <div class="chips">
+   <button class="chip active" onclick="filterCourses('الكل',this)">الكل</button><button class="chip" onclick="filterCourses('برمجة',this)">برمجة</button><button class="chip" onclick="filterCourses('تصميم',this)">تصميم</button><button class="chip" onclick="filterCourses('تسويق',this)">تسويق</button><button class="chip" onclick="filterCourses('أعمال',this)">أعمال</button>
+  </div>
+  <div id="courseGrid" class="course-grid"></div>
+ </div>
+</section>
+
+<section id="why" class="section why">
+ <div class="container why-grid">
+  <div class="why-copy"><label>لماذا Black Horse؟</label><h2>تعلم بطريقة مختلفة.<br><em>ابنِ شيئاً حقيقياً.</em></h2><p>مشاهدة الكورس مجرد بداية. عشان كده بنركز على التطبيق، المشاريع، والمهارات اللي تقدر تستخدمها فعلاً.</p>
+  <div class="benefits"><div><b>01</b><span><strong>محتوى عملي</strong><small>بدون حشو، خطوة بخطوة</small></span></div><div><b>02</b><span><strong>مشاريع حقيقية</strong><small>طبّق اللي اتعلمته بنفسك</small></span></div><div><b>03</b><span><strong>شهادة إتمام</strong><small>أثبت مهاراتك بعد إنهاء الكورس</small></span></div><div><b>04</b><span><strong>تعلم في أي وقت</strong><small>من الموبايل أو الكمبيوتر</small></span></div></div></div>
+  <div class="why-card"><div class="quote">“</div><p>التعليم الحقيقي هو أن تتحول المعلومة إلى مهارة.</p><div class="line"></div><strong>BLACK HORSE</strong><small>ACADEMY</small></div>
+ </div>
+</section>
+
+<section class="section cta"><div class="container cta-box"><div><label>جاهز تبدأ؟</label><h2>اختار أول كورس ليك النهارده.</h2><p>ابدأ خطوة واحدة فقط، والباقي هييجي مع الاستمرار.</p></div><a class="btn gold" href="#courses">استكشف الكورسات ←</a></div></section>
+</main>
+
+<footer>
+ <div class="container footer"><div><a class="logo" href="#"><span class="horse">♞</span><span><b>BLACK HORSE</b><small>ACADEMY</small></span></a><p>منصة عربية للتعلم العملي وبناء مهارات المستقبل.</p></div><div><h4>المنصة</h4><a href="#courses">الكورسات</a><a href="#tracks">المسارات</a><a href="#why">لماذا نحن؟</a></div><div><h4>تواصل</h4><a href="mailto:info@blackhorse.com">info@blackhorse.com</a><a href="https://wa.me/201000000000">WhatsApp</a></div></div>
+ <div class="copyright">© 2026 Black Horse Academy — جميع الحقوق محفوظة <b>• created by Black Horse</b></div>
+</footer>
+
+<div class="modal" id="loginModal"><div class="modal-box"><button class="close" onclick="closeLogin()">×</button><div class="modal-horse">♞</div><h2>تسجيل الدخول</h2><p>ادخل لحسابك لمتابعة كورساتك</p><input placeholder="البريد الإلكتروني" type="email"><input placeholder="كلمة المرور" type="password"><button class="btn gold full" onclick="demoLogin()">دخول</button></div></div>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

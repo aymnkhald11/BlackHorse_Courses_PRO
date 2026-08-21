@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>شراء الكورس | Black Horse Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-page">
+<header class="header"><div class="container nav"><a class="logo" href="index.html"><span class="horse">♞</span><span><b>BLACK HORSE</b><small>ACADEMY</small></span></a><a href="index.html" class="back">← العودة للكورسات</a></div></header>
+<main class="checkout">
+<div class="container checkout-grid">
+ <section class="checkout-form">
+  <div class="checkout-title"><label>إتمام الشراء</label><h1>أنت على بُعد خطوة من بدء التعلم.</h1><p>املأ بياناتك واختر طريقة الدفع المناسبة لك.</p></div>
+  <div class="steps"><span class="active">1 <b>بياناتك</b></span><i></i><span>2 <b>الدفع</b></span><i></i><span>3 <b>التأكيد</b></span></div>
+  <form onsubmit="completePurchase(event)">
+   <div class="form-section"><h3>01 — البيانات الشخصية</h3><div class="form-grid"><label>الاسم بالكامل<input required placeholder="اكتب اسمك"></label><label>البريد الإلكتروني<input required type="email" placeholder="name@email.com"></label><label>رقم الهاتف<input required type="tel" placeholder="01xxxxxxxxx"></label><label>المحافظة<input required placeholder="القاهرة"></label></div></div>
+   <div class="form-section"><h3>02 — طريقة الدفع</h3><div class="payment-options"><label class="payment selected"><input type="radio" name="pay" checked><span>💳</span><b>بطاقة بنكية</b><small>Visa / Mastercard</small></label><label class="payment"><input type="radio" name="pay"><span>📱</span><b>محفظة إلكترونية</b><small>Vodafone / Orange / Etisalat</small></label><label class="payment"><input type="radio" name="pay"><span>🏦</span><b>تحويل بنكي</b><small>تفاصيل التحويل تظهر بعد الطلب</small></label></div></div>
+   <label class="agree"><input type="checkbox" required> أوافق على شروط الاستخدام وسياسة المنصة.</label>
+   <button class="btn gold pay-btn">تأكيد الطلب والدفع <span>←</span></button>
+   <p class="secure">🔒 بياناتك محمية ويتم التعامل معها بسرية.</p>
+  </form>
+ </section>
+ <aside class="order-card"><div class="order-cover" id="orderCover">{"< />"}</div><div class="order-content"><span class="badge">الكورس المختار</span><h2 id="courseName">Full Stack Web Development</h2><div class="teacher">بواسطة <b>Black Horse Academy</b></div><ul><li>✓ وصول مدى الحياة</li><li>✓ 42 درساً عملياً</li><li>✓ مشاريع تطبيقية</li><li>✓ شهادة إتمام</li><li>✓ دعم وتحديثات المحتوى</li></ul><div class="order-price"><small>الإجمالي</small><strong id="coursePrice">1,499 ج.م</strong></div></div></aside>
+</div>
+</main>
+<footer><div class="copyright">© 2026 Black Horse Academy — <b>created by Black Horse</b></div></footer>
+<div class="success" id="success"><div class="success-box"><div>✓</div><h2>تم استلام طلبك بنجاح!</h2><p>هذه صفحة تجريبية. اربط بوابة الدفع والـ Backend لتفعيل الدفع الحقيقي.</p><a class="btn gold" href="index.html">العودة للمنصة</a></div></div>
+<script>
+const params=new URLSearchParams(location.search);
+const name=params.get("course"); const price=params.get("price");
+if(name) document.getElementById("courseName").textContent=name;
+if(price) document.getElementById("coursePrice").textContent=price;
+function completePurchase(e){e.preventDefault();document.getElementById("success").classList.add("show")}
+document.querySelectorAll(".payment").forEach(x=>x.addEventListener("click",()=>{document.querySelectorAll(".payment").forEach(y=>y.classList.remove("selected"));x.classList.add("selected");x.querySelector("input").checked=true}))
+</script>
+</body></html>
